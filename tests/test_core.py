@@ -21,6 +21,11 @@ class TestCore(unittest.TestCase):
     def test_slugify_collapses_spaces_and_hyphens_and_strips_edges(self):
         self.assertEqual(slugify("  --a   --  b--  "), "a-b")
 
+    def test_slugify_empty_and_invalid_raises_value_error(self):
+        for invalid in ("", "   ", "!!!"):
+            with self.assertRaises(ValueError):
+                slugify(invalid)
+
 
 if __name__ == "__main__":
     unittest.main()

@@ -12,4 +12,7 @@ def slugify(title: str) -> str:
     """Convert a title into a lowercase ASCII hyphenated slug."""
     lowered = title.lower()
     cleaned = re.sub(r"[^a-z0-9\s-]", "", lowered)
-    return re.sub(r"[\s-]+", "-", cleaned).strip("-")
+    slug = re.sub(r"[\s-]+", "-", cleaned).strip("-")
+    if not slug:
+        raise ValueError("title must contain alphanumeric characters")
+    return slug
