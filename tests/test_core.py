@@ -12,11 +12,11 @@ class TestCore(unittest.TestCase):
         self.assertEqual(normalize_spaces("  hello   devhub \n "), "hello devhub")
 
     def test_get_env_flag_truthy(self):
-        for val in ("1", "true", "TRUE", "  True \n", " 1 "):
+        for val in ("1", "true", "TRUE", "  True \n", " 1 ", "yes", "YES", "  Yes \t"):
             self.assertTrue(get_env_flag(val))
 
     def test_get_env_flag_falsy(self):
-        for val in ("0", "false", "FALSE", "  False \t", " 0 "):
+        for val in ("0", "false", "FALSE", "  False \t", " 0 ", "no", "NO", "  No \n"):
             self.assertFalse(get_env_flag(val))
 
     def test_get_env_flag_invalid_raises(self):

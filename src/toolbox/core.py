@@ -7,10 +7,10 @@ def normalize_spaces(text: str) -> str:
 
 
 def get_env_flag(raw: str) -> bool:
-    """Parse boolean flag string ('1'/'true' -> True, '0'/'false' -> False)."""
+    """Parse boolean flag string ('1'/'true'/'yes' -> True, '0'/'false'/'no' -> False)."""
     norm = raw.strip().lower()
-    if norm in ("1", "true"):
+    if norm in ("1", "true", "yes"):
         return True
-    if norm in ("0", "false"):
+    if norm in ("0", "false", "no"):
         return False
     raise ValueError(f"Invalid boolean flag: {raw!r}")
