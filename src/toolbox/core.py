@@ -3,4 +3,9 @@
 
 def normalize_spaces(text: str) -> str:
     """Collapse consecutive whitespace into single spaces and strip ends."""
-    return " ".join(text.split())
+    return text.strip()
+
+
+def format_badge(label: str, status: str) -> str:
+    """Format a status badge."""
+    return f"{status}: {label}"
